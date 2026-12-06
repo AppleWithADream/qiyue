@@ -1,0 +1,46 @@
+# ---------- Java / Maven ----------
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+# ---------- IDE ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.project
+.classpath
+
+# ---------- 本地配置（含真实密码/IP，绝不能提交） ----------
+application-local.yml
+application-dev.yml
+*.local.yml
+
+# ---------- 日志与临时文件 ----------
+logs/
+*.log
+*.tmp
+
+# ---------- 编译输出 ----------
+build-out/
+
+
+# ---------- 本地启动脚本 ----------
+启动Redis.bat
+
+# ---------- 备份文件 ----------
+*.bak
+*.orig
+
+# 本机凭据和缓存
+.env
+.env.*
+!.env.example
+.m2-repo/
+node_modules/
+*.pem
+*.p12
+*.jks

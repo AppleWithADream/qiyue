@@ -1,0 +1,79 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: qiyue
+  profiles:
+    # 可通过本地配置文件或环境变量覆盖连接信息
+    active: local
+  # 【必须】springfox 3.0.0 不兼容 Boot 2.6+ 默认的 PathPatternParser，
+  # 不改回 ANT_PATH_MATCHER 会在启动时报 NPE（documentationPluginsBootstrapper）
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/qiyue?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&characterEncoding=utf8
+    username: root
+    # 密码由环境变量或本地配置提供
+    password: ${QIYUE_DB_PASSWORD}
+  redis:
+    host: localhost
+    port: 6379
+    database: 1
+    lettuce:
+      pool:
+        max-active: 10
+        max-idle: 10
+        min-idle: 1
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 1
+
+mybatis-plus:
+  # XML 放 src/main/resources/mapper/ 下；纯 BaseMapper 也能跑，不写 XML 不影响启动
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.qiyue.model.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+# 业务自定义配置
+qiyue:
+  jwt:
+    # 生产环境必须换成随机长字符串，且不要提交真值
+    secret-key: ${QIYUE_JWT_SECRET}
+    ttl-minutes: 720
+  booking:
+    # 订单超时未支付自动取消的分钟数
+    pay-timeout-minutes: 15
+    # 逾期提醒：提前几小时
+    remind-before-hours: 2
+  overdue:
+    # 逾期费率：超 1 天按日租金 1.5 倍，超 3 天按 2 倍
+    level1-days: 1
+    level1-rate: 1.5
+    level2-days: 3
+    level2-rate: 2.0
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+logging:
+  level:
+    com.qiyue: debug

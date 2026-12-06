@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>器约 · 装备租赁</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<main id="login-page" class="auth-page">
+  <div class="auth-layout">
+    <div class="auth-cover">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i></span><span>器约</span></div>
+      <div><p>摄影 · 视频 · 航拍</p><h1>器材租赁</h1></div>
+    </div>
+    <section class="auth-panel" aria-labelledby="login-title">
+      <div class="auth-connection">
+        <span id="backend-status" class="connection-status" data-state="checking" role="status"><i aria-hidden="true"></i><b>正在连接后端</b></span>
+        <button type="button" id="retry-backend" class="button outline compact" data-auth="retry" hidden>重新连接</button>
+      </div>
+      <h2 id="login-title">登录器约</h2>
+      <div class="auth-tabs" aria-label="登录身份">
+        <button type="button" data-auth="login-role" data-id="user" aria-pressed="true">会员登录</button>
+        <button type="button" data-auth="login-role" data-id="admin" aria-pressed="false">商家登录</button>
+      </div>
+      <div id="login-fields"></div>
+      <p id="backend-message" class="notice error" role="status" hidden></p>
+      <p id="launch-hint" class="notice" hidden>请运行目录里的「启动前端.cmd」，从本机网页地址登录器约。</p>
+    </section>
+  </div>
+</main>
+<script>
+if (location.protocol === 'file:') {
+  document.getElementById('launch-hint').hidden = false;
+  document.querySelector('#backend-status b').textContent = '等待本机站点启动';
+}
+</script>
+<header class="topbar" id="app-header" hidden>
+  <div class="shell top-inner">
+    <div class="header-brand">
+      <a class="brand" id="app-brand" href="#/equipment" aria-label="器约首页">
+        <span class="brand-icon" aria-hidden="true"><i></i></span><span>器约</span>
+      </a>
+      <span id="role-label" class="role-label"></span>
+    </div>
+    <nav id="member-nav" class="member-nav" aria-label="会员导航"></nav>
+    <div class="top-actions">
+      <span class="connection-status top-connection" data-state="ready"><i aria-hidden="true"></i><b>后端已连接</b></span>
+      <button type="button" class="button outline compact" data-auth="switch-role">切换身份</button>
+      <button type="button" id="account" class="button outline compact" data-auth="account">账号</button>
+    </div>
+  </div>
+</header>
+<div id="workspace" class="shell workspace" hidden>
+  <nav id="merchant-nav" class="merchant-nav" aria-label="商家导航" hidden></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<dialog id="modal" class="modal" aria-labelledby="modal-title"></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
